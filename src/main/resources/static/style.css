@@ -1,0 +1,158 @@
+body { background: #d9dcdf; color: #2b2f33; font-family: system-ui, sans-serif; margin: 0; }
+main { max-width: 26rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+h1 { font-size: 1.2rem; margin: 0; }
+
+#board { display: grid; gap: 6px; justify-content: center; }
+.row { display: flex; gap: 6px; }
+.tile { width: 3.2rem; height: 3.2rem; display: flex; align-items: center; justify-content: center;
+        font-size: 1.4rem; font-weight: 600; text-transform: uppercase;
+        background: #eceef0; border: 2px solid #aeb3b8; border-radius: 4px; }
+.tile.filled { border-color: #6b7076; }
+.CORRECT { background: #5b9a6b; border-color: #5b9a6b; color: #fff; }
+.PRESENT { background: #c9a33b; border-color: #c9a33b; color: #fff; }
+.ABSENT  { background: #7b8087; border-color: #7b8087; color: #fff; }
+
+#message { text-align: center; min-height: 1.4rem; font-size: .9rem; margin: .8rem 0; }
+
+#keyboard { display: grid; gap: 4px; }
+.krow { display: flex; gap: 4px; justify-content: center; }
+.key { min-width: 2.1rem; height: 2.9rem; padding: 0 .5rem; font: inherit; font-size: .95rem;
+       background: #eceef0; border: 1px solid #b9bec3; border-radius: 5px; cursor: pointer; color: inherit; }
+.key.wide { min-width: 3.7rem; }
+.key.CORRECT, .key.PRESENT, .key.ABSENT { color: #fff; }
+
+#keyboard .key.CORRECT {
+    background-color: #5b9a6b;
+}
+
+#keyboard .key.PRESENT {
+    background-color: #c9a33b;
+}
+
+#keyboard .key.ABSENT {
+    background-color: #7b8087;
+}
+
+body.dark-mode .CORRECT {
+    background: #5b9a6b;
+    border-color: #5b9a6b;
+    color: white;
+}
+
+body.dark-mode .PRESENT {
+    background: #c9a33b;
+    border-color: #c9a33b;
+    color: white;
+}
+
+body.dark-mode .ABSENT {
+    background: #7b8087;
+    border-color: #7b8087;
+    color: white;
+}
+
+:root {
+    --bg: #ffffff;
+    --text: #111111;
+    --surface: #f0f0f0;
+    --border: #cccccc;
+    --button-hover: #e0e0e0;
+}
+
+body.dark-mode {
+    --bg: #121212;
+    --text: #f5f5f5;
+    --surface: #252525;
+    --border: #444444;
+    --button-hover: #383838;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tile, .key {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.key:hover, .theme-button:hover {
+    background: var(--button-hover);
+}
+
+.theme-button {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-button:hover {
+    transform: translateY(-2px);
+}
+
+#day {
+    padding: 0.55rem 2rem 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background-color: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+
+    transition: all 0.2s ease;
+}
+
+#day:hover {
+    background-color: var(--button-hover);
+}
+
+#day:focus-visible {
+    outline: 2px solid #5b9a6b;
+    outline-offset: 3px;
+}
+
+#day option {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.tile.CORRECT,
+.key.CORRECT {
+    background-color: #5b9a6b;
+    border-color: #5b9a6b;
+    color: white;
+}
+
+.tile.PRESENT,
+.key.PRESENT {
+    background-color: #c9a33b;
+    border-color: #c9a33b;
+    color: white;
+}
+
+.tile.ABSENT,
+.key.ABSENT {
+    background-color: #7b8087;
+    border-color: #7b8087;
+    color: white;
+}
